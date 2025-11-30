@@ -1,26 +1,86 @@
-## 4.1 Tema e Objetivos de Desenvolvimento Sustentável (ODS)
+## 4.4 Documentação
 
-O aplicativo proposto é o **"Guardião da Água"**, uma plataforma de engajamento cívico destinada a mapear, denunciar e monitorar problemas críticos relacionados à infraestrutura hídrica e à qualidade da água no ambiente urbano.
+### 1. Descrição do Problema
 
-### Vínculo Explícito ao ODS
+O projeto "Guardião da Água" foi motivado pela ineficiência e falta de acessibilidade dos canais tradicionais de denúncia relacionados à infraestrutura hídrica e saneamento.
 
-O projeto está diretamente alinhado ao **Objetivo de Desenvolvimento Sustentável 6 (ODS 6)** da ONU.
+> **Motivação:** Grandes volumes de água tratada são perdidos diariamente devido a vazamentos não reportados ou de lenta identificação, enquanto problemas de poluição por esgoto e descarte irregular persistem. Os canais de denúncia existentes são muitas vezes burocráticos e carecem de ferramentas de geolocalização e anexo de evidências visuais rápidas. Esta situação compromete a sustentabilidade dos recursos hídricos e a saúde pública. O app visa fornecer um canal rápido e empoderador para que o cidadão possa agir.
 
-| ODS | Título |
+### 2. Justificativa (Relevância Social e Vínculo ODS/Meta)
+
+O desenvolvimento deste aplicativo tem uma clara relevância social, pois alinha a tecnologia móvel ao **Objetivo de Desenvolvimento Sustentável 6 (ODS 6) — Água Potável e Saneamento**.
+
+> **Relevância Social:** O "Guardião da Água" transforma o cidadão em um agente de fiscalização ambiental. Ao agilizar a denúncia de vazamentos, ele contribui diretamente para a **Meta 6.4 (Eficiência do Uso da Água)**, reduzindo perdas e o desperdício. Ao mapear a poluição (esgoto), contribui para a **Meta 6.3 (Redução da Poluição)**, melhorando as condições sanitárias das comunidades.
+>
+> **Qualidade Técnica:** O projeto aplica os requisitos de qualidade de software, com foco na **Usabilidade (ISO 9241)** e na **Confiabilidade (ISO/IEC 25010)**, garantindo um sistema que é não apenas eficaz, mas também intuitivo e robusto para o uso diário.
+
+### 3. Público-Alvo
+
+O aplicativo foi desenvolvido para ser uma ferramenta de uso massivo e inclusivo.
+
+> **Público-Alvo Primário:** Cidadãos comuns e engajados (usuários de *smartphones*) que se preocupam com a qualidade da água e com a conservação ambiental em suas áreas urbanas.
+>
+> **Público-Alvo Secundário:** Órgãos de saneamento básico, secretarias de meio ambiente e ONGs, que podem utilizar os dados georreferenciados e validados pelo usuário (com foto) para otimizar a resposta a ocorrências.
+
+### 4. Objetivos do App (Metas Mensuráveis do MVP)
+
+O Mínimo Produto Viável (MVP) do "Guardião da Água" tem como metas mensuráveis:
+
+1.  **Funcionalidade Principal:** Implementar um fluxo de denúncia que permita o registro georreferenciado e o anexo de foto em **quatro interações ou menos** após o acesso à tela principal.
+2.  **Usabilidade:** Garantir que as interfaces sigam as diretrizes de contraste e tamanho de toque da **WCAG 2.1** para promover acessibilidade a um público amplo.
+3.  **Persistência:** Utilizar um serviço **BaaS (Backend as a Service)** como o Firebase para garantir a persistência dos dados e a exibição em tempo real (ou simulada) das denúncias no Mapa de Ocorrências.
+
+### 5. Tipo de Aplicação
+
+> **Escolha:** **Híbrido / Cross-Platform**
+>
+> **Framework:** **Flutter**
+>
+> **Justificativa:** Esta abordagem foi escolhida para maximizar o alcance do aplicativo, permitindo o desenvolvimento eficiente de uma única base de código para distribuição tanto para **Android** quanto para **iOS**, otimizando recursos e tempo.
+
+---
+
+### 6. Instruções de Instalação e Uso
+
+#### 6.1. Requisitos de Ambiente (Pré-requisitos)
+
+Certifique-se de que o ambiente de desenvolvimento esteja configurado com:
+
+* **Flutter SDK 3.0+** instalado e configurado (verifique com `flutter doctor`).
+* **Git** instalado.
+* Um IDE (Integrated Development Environment) configurado para Flutter/Dart (Ex: VS Code ou Android Studio).
+  
+#### 6.2. Passo a Passo para Execução
+
+1.  **Clonar o Repositório:**
+    ```bash
+    git clone [COLOQUE A URL DO SEU REPOSITÓRIO AQUI]
+    cd guardiao_da_agua
+    ```
+2.  **Instalar Dependências:**
+    ```bash
+    flutter pub get
+    ```
+3.  **Configuração de Backend (Firebase):**
+    * Este projeto utiliza o Firebase (Firestore e Storage). É necessário configurar seu projeto Firebase e adicionar o arquivo de configuração (`google-services.json` para Android ou `GoogleService-Info.plist` para iOS) nas pastas apropriadas.
+4.  **Rodar o Aplicativo:**
+    * Certifique-se de que um emulador ou dispositivo físico esteja conectado e ativo.
+    * Execute o comando:
+        ```bash
+        flutter run
+        ```
+        
+#### 6.3. Credenciais de Teste
+
+Para demonstrar a funcionalidade de denúncia no MVP:
+
+* **Usuário (Simulação):** `[INSIRA UM EMAIL DE TESTE AQUI]`
+* **Senha (Simulação):** `[INSIRA UMA SENHA DE TESTE AQUI]`
+
+### 7. 💻 Requisitos do Sistema
+
+| Item | Especificação Mínima |
 | :--- | :--- |
-| **ODS 6** | **Água Potável e Saneamento** |
-
-O "Guardião da Água" contribui de forma prática para as seguintes metas do ODS 6:
-
-* **Meta 6.3:** Redução da poluição e minimização da liberação de materiais perigosos.
-    * **Contribuição do App:** Permite denúncias georreferenciadas de esgoto a céu aberto e descarte irregular, fornecendo dados em tempo real para a fiscalização e o combate à poluição em corpos d'água urbanos.
-
-* **Meta 6.4:** Aumento da eficiência do uso da água e assegurar o abastecimento sustentável.
-    * **Contribuição do App:** A funcionalidade de **denúncia rápida de vazamentos** de água tratada agiliza a identificação e correção de perdas pelas companhias de saneamento, combatendo o desperdício e melhorando a sustentabilidade do abastecimento.
-
-### Justificativa de Relevância
-
-A criação do "Guardião da Água" é justificada pela necessidade de integrar a **participação social** aos esforços de gestão hídrica, transformando o cidadão em um agente ativo de fiscalização ambiental.
-
-* **Impacto Social:** O aplicativo preenche a lacuna de canais de denúncia ineficientes, proporcionando uma ferramenta imediata e georreferenciada para ação. Isso resulta na **redução do desperdício** e na melhoria das **condições sanitárias** e de **saúde pública** nas comunidades.
-* **Qualidade Técnica:** O desenvolvimento segue o ciclo completo, aplicando princípios de **Usabilidade (ISO 9241)** e **Confiabilidade (ISO/IEC 25010)**, garantindo que a solução tecnológica seja robusta, eficaz e acessível para o fim social proposto.
+| **Sistema Operacional de Destino** | Android 7.0 (Nougat) ou superior / iOS 13.0 ou superior |
+| **Versão do Framework** | Flutter SDK 3.0+ |
+| **Dependências Chave** | `firebase_core`, `cloud_firestore`, `firebase_storage`, `geolocator`, `camera` |
